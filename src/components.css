@@ -1,0 +1,187 @@
+/* ============================================================
+   components.css — コンポーネントの意匠
+
+   構成は2層になっている。
+
+   1. カスタムプロパティ（--noa-*）= 仕様そのもの
+   2. 汎用クラス（.noa-*）= それを適用した実装
+
+   利用側のフレームワークが独自のマークアップを吐く場合、
+   汎用クラスは使えないが 1 の変数は参照できる。値の正を
+   ここ1箇所に保ったまま、任意のセレクタへ意匠を移せる。
+
+   前提: tokens.css を先に読み込むこと。
+   ============================================================ */
+
+:root {
+  /* --- Callout ---
+     地・枠・ラベルをすべて1つの状態色から導く。
+     --noa-callout-color を差し替えれば種別が切り替わる。 */
+  --noa-callout-color: var(--status-note);
+  --noa-callout-bg: color-mix(in srgb, var(--noa-callout-color) 6%, transparent);
+  --noa-callout-border: 1px solid color-mix(in srgb, var(--noa-callout-color) 28%, transparent);
+  --noa-callout-radius: var(--radius-md);
+  --noa-callout-pad: 14px 16px;
+  --noa-callout-gap: 14px;
+  --noa-callout-label-size: var(--text-meta);
+  --noa-callout-text-size: 13.5px;
+
+  /* --- Badge --- */
+  --noa-badge-size: 10.5px;
+  --noa-badge-color: var(--accent);
+  --noa-badge-border: 1px solid var(--line-soft);
+  --noa-badge-radius: var(--radius-sm);
+  --noa-badge-pad: 2px 8px;
+
+  /* --- Chip（タグ）--- */
+  --noa-chip-size: var(--text-meta);
+  --noa-chip-color: var(--muted);
+  --noa-chip-border: 1px solid var(--line);
+  --noa-chip-radius: var(--radius-sm);
+  --noa-chip-pad: 4px 10px;
+
+  /* --- Card --- */
+  --noa-card-bg: var(--chip);
+  --noa-card-border: 1px solid var(--line-soft);
+  --noa-card-radius: var(--radius-lg);
+  --noa-card-pad: 16px 18px;
+  --noa-card-title-size: 14px;
+
+  /* --- CodeBlock ---
+     地・文字・シンタックス色はライト/ダークで切り替わる（--code-*）。
+     枠も追従させるため、固定の白線ではなく --line を使う。 */
+  --noa-code-radius: var(--radius-md);
+  --noa-code-border: 1px solid var(--line);
+  --noa-code-shadow: 0 8px 24px var(--shadow-soft);
+  --noa-code-header-bg: var(--code-header);
+  --noa-code-header-pad: 9px 14px;
+}
+
+/* ---------- Callout ---------- */
+
+.noa-callout {
+  display: flex;
+  gap: var(--noa-callout-gap);
+  padding: var(--noa-callout-pad);
+  border: var(--noa-callout-border);
+  border-radius: var(--noa-callout-radius);
+  background: var(--noa-callout-bg);
+  color: var(--body-c);
+}
+
+.noa-callout--tip {
+  --noa-callout-color: var(--status-tip);
+}
+
+.noa-callout--warn {
+  --noa-callout-color: var(--status-warn);
+}
+
+.noa-callout--danger {
+  --noa-callout-color: var(--status-danger);
+}
+
+.noa-callout__label {
+  flex-shrink: 0;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--noa-callout-label-size);
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--noa-callout-color);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+}
+
+.noa-callout__body {
+  margin: 0;
+  font-size: var(--noa-callout-text-size);
+  line-height: 1.7;
+}
+
+/* ---------- Badge / Chip ---------- */
+
+.noa-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--noa-badge-size);
+  color: var(--noa-badge-color);
+  background: transparent;
+  border: var(--noa-badge-border);
+  border-radius: var(--noa-badge-radius);
+  padding: var(--noa-badge-pad);
+}
+
+.noa-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--noa-chip-size);
+  color: var(--noa-chip-color);
+  border: var(--noa-chip-border);
+  border-radius: var(--noa-chip-radius);
+  padding: var(--noa-chip-pad);
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.noa-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Card ---------- */
+
+.noa-card {
+  border: var(--noa-card-border);
+  border-radius: var(--noa-card-radius);
+  background: var(--noa-card-bg);
+  padding: var(--noa-card-pad);
+}
+
+.noa-card__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--noa-card-title-size);
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* ---------- CodeBlock ----------
+   角丸は外枠だけが持ち、内側は overflow で切り抜く。
+   内側の要素が個別に角丸を持つと途中に段差が出る。 */
+
+.noa-codeblock {
+  border: var(--noa-code-border);
+  border-radius: var(--noa-code-radius);
+  box-shadow: var(--noa-code-shadow);
+  overflow: hidden;
+}
+
+.noa-codeblock > * {
+  border-radius: 0;
+}
+
+.noa-codeblock__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: var(--noa-code-header-pad);
+  background: var(--noa-code-header-bg);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--code-meta);
+}
+
+.noa-codeblock pre {
+  margin: 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-x: auto;
+}
