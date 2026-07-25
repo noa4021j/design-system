@@ -1,0 +1,163 @@
+/* ============================================================
+   content.css — 長文コンテンツの組版
+   `.noa-prose` を付けた要素の子孫に適用する。
+
+   これは「上書き層」であり、単体で完結した組版ではない。
+   余白・見出しサイズ・リストのインデントといった土台は、
+   下地となる組版レイヤー（@tailwindcss/typography、
+   Starlight の markdown.css、独自リセット等）が供給する前提。
+   本ファイルはその上に色・書体・囲みの意匠だけを乗せる。
+
+   セレクタは :where() を使い詳細度を .noa-prose の 1 クラス分に
+   保っている。利用側が個別に上書きしやすくするため。
+   ============================================================ */
+
+.noa-prose {
+  color: var(--body-c);
+}
+
+.noa-prose :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.noa-prose :where(strong) {
+  color: var(--ink);
+}
+
+.noa-prose :where(a) {
+  color: var(--accent);
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+/* インラインコード。コードブロック内の code は除く */
+.noa-prose :where(code):not(:where(pre code)) {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  background: var(--accent-wash);
+  color: var(--accent);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  padding: 1px 6px;
+}
+
+/* 下地が付ける ` ` の擬似要素を消す */
+.noa-prose :where(code):not(:where(pre code))::before,
+.noa-prose :where(code):not(:where(pre code))::after {
+  content: "";
+}
+
+/* 論理プロパティで指定する。下地が border-inline-start を使う場合に
+   border-left との競合で細くなるのを避けるため。 */
+.noa-prose :where(blockquote) {
+  padding-block: 2px;
+  padding-inline-start: 18px;
+  border-inline-start: 3px solid var(--accent);
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 400;
+  quotes: none;
+}
+
+.noa-prose :where(blockquote p)::before,
+.noa-prose :where(blockquote p)::after {
+  content: "";
+}
+
+.noa-prose :where(hr) {
+  border-color: var(--line);
+}
+
+/* テーブルは下地任せにせず、余白・罫線ともここで完結させる。
+   下地の組版レイヤーは罫線なしの表を前提に先頭セルの左余白を
+   0 にすることがあり、着色した見出し行と噛み合わないため。 */
+.noa-prose :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.noa-prose :where(thead) {
+  border-bottom: 1px solid var(--line);
+}
+
+.noa-prose :where(th),
+.noa-prose :where(td) {
+  padding: 10px 14px;
+  text-align: start;
+  vertical-align: top;
+  border-color: var(--line-soft);
+}
+
+.noa-prose :where(th) {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--accent-wash);
+}
+
+.noa-prose :where(tbody tr) {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.noa-prose :where(tbody tr:last-child) {
+  border-bottom: 0;
+}
+
+.noa-prose :where(ul > li)::marker,
+.noa-prose :where(ol > li)::marker {
+  color: var(--ghost);
+}
+
+/* 地はハイライタがインラインで塗るため、こちらが勝つ必要がある */
+.noa-prose :where(pre) {
+  background: var(--code-bg) !important;
+  color: var(--code-text);
+  border-radius: var(--noa-code-radius, var(--radius-md));
+  border: var(--noa-code-border, 1px solid var(--line));
+  box-shadow: var(--noa-code-shadow, 0 8px 24px var(--shadow-soft));
+}
+
+.noa-prose :where(pre, code) {
+  font-family: var(--font-mono);
+}
+
+/* コードブロックのヘッダー（言語名）。
+   ハイライタが吐く <pre data-language="ts"> の属性を CSS だけで読み、
+   generated content として描く。rehype 等のビルド時変換は使わない
+   ので、Shiki・Expressive Code・シンタックスハイライトなしの
+   ハイライタいずれでも、data-language さえ出力されれば機能する。
+
+   plaintext / text は情報量がないため対象から外す。また figure に
+   包まれた pre（Expressive Code の <figure class="frame"> 等）は
+   ホスト側が独自にヘッダーを描く前提のものなので、二重にならないよう
+   ここでは触らない。 */
+.noa-prose :where(pre[data-language]):not(figure pre):not([data-language='plaintext']):not([data-language='text']) {
+  position: relative;
+  padding-top: 44px;
+}
+
+.noa-prose :where(pre[data-language]):not(figure pre):not([data-language='plaintext']):not([data-language='text'])::before {
+  content: attr(data-language);
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  box-sizing: border-box;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding-inline: 14px;
+  background: var(--code-header);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--code-meta);
+  border-radius: inherit;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.noa-prose :where(img) {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}

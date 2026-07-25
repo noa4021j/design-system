@@ -1,0 +1,27 @@
+{
+  "name": "@noa4021j/design-system",
+  "version": "0.1.0",
+  "description": "noa4021j design system — framework-agnostic design tokens and CSS.",
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "files": [
+    "tokens.json",
+    "dist",
+    "src"
+  ],
+  "exports": {
+    "./tokens.json": "./tokens.json",
+    "./tokens.css": "./dist/tokens.css",
+    "./content.css": "./src/content.css",
+    "./components.css": "./src/components.css",
+    "./decor.css": "./src/decor.css"
+  },
+  "scripts": {
+    "build": "node scripts/build-tokens.mjs && node scripts/build-preview.mjs",
+    "verify": "node scripts/build-tokens.mjs --check",
+    "preview": "node scripts/build-preview.mjs"
+  }
+}
