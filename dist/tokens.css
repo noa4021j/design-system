@@ -11,9 +11,11 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --text-display: 38px;
-  --text-h1: 32px;
+  --text-title: 32px;
+  --text-h1: 28px;
   --text-h2: 22px;
   --text-h3: 17px;
+  --text-h4: 14px;
   --text-body: 16px;
   --text-ui: 14px;
   --text-meta: 12px;
