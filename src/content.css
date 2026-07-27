@@ -21,6 +21,29 @@
   font-weight: 700;
 }
 
+/* h5/h6 はトークンが無いため下地の既定サイズに任せる。
+   レベルの区別はサイズと階調で作り、罫線やマーカーは使わない。 */
+.noa-prose :where(h1) {
+  font-size: var(--text-h1);
+}
+
+.noa-prose :where(h2) {
+  font-size: var(--text-h2);
+}
+
+/* h3 はテーマカラーを文字色に使って区別する */
+.noa-prose :where(h3) {
+  font-size: var(--text-h3);
+  color: var(--accent);
+}
+
+/* h4 はラベル調に一段落とす */
+.noa-prose :where(h4) {
+  font-size: var(--text-h4);
+  color: var(--muted);
+  letter-spacing: var(--tracking-eyebrow);
+}
+
 .noa-prose :where(strong) {
   color: var(--ink);
 }
