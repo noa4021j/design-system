@@ -1,0 +1,209 @@
+/* omi design system: design tokens */
+
+:root, [data-omi-scope] {
+  /* font */
+  --font-sans: Inter, "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans JP", "Hiragino Sans", ui-monospace, monospace;
+
+  --text-display: 38px;
+  --text-title: 32px;
+  --text-h1: 28px;
+  --text-h2: 22px;
+  --text-h3: 17px;
+  --text-h4: 14px;
+  --text-body: 16px;
+  --text-ui: 14px;
+  --text-meta: 12px;
+  --text-micro: 11px;
+  --text-code: 13px;
+
+  --leading-tight: 1.45;
+  --leading-ui: 1.7;
+  --leading-prose: 1.95;
+  --leading-code: 1.8;
+
+  --tracking-heading: -0.01em;
+  --tracking-display: -0.02em;
+  --tracking-eyebrow: 0.08em;
+  --tracking-normal: 0em;
+  --tracking-label: 0.02em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* typography roles */
+  --type-display-font-family: var(--font-sans);
+  --type-display-font-size: var(--text-display);
+  --type-display-font-weight: var(--weight-semibold);
+  --type-display-line-height: var(--leading-tight);
+  --type-display-letter-spacing: var(--tracking-display);
+  --type-title-font-family: var(--font-sans);
+  --type-title-font-size: var(--text-title);
+  --type-title-font-weight: var(--weight-semibold);
+  --type-title-line-height: var(--leading-tight);
+  --type-title-letter-spacing: var(--tracking-heading);
+  --type-heading-font-family: var(--font-sans);
+  --type-heading-font-size: var(--text-h2);
+  --type-heading-font-weight: var(--weight-semibold);
+  --type-heading-line-height: var(--leading-tight);
+  --type-heading-letter-spacing: var(--tracking-heading);
+  --type-body-font-family: var(--font-sans);
+  --type-body-font-size: var(--text-body);
+  --type-body-font-weight: var(--weight-regular);
+  --type-body-line-height: var(--leading-prose);
+  --type-body-letter-spacing: var(--tracking-normal);
+  --type-ui-font-family: var(--font-sans);
+  --type-ui-font-size: var(--text-ui);
+  --type-ui-font-weight: var(--weight-regular);
+  --type-ui-line-height: var(--leading-ui);
+  --type-ui-letter-spacing: var(--tracking-normal);
+  --type-label-font-family: var(--font-sans);
+  --type-label-font-size: var(--text-meta);
+  --type-label-font-weight: var(--weight-medium);
+  --type-label-line-height: var(--leading-ui);
+  --type-label-letter-spacing: var(--tracking-label);
+  --type-meta-font-family: var(--font-mono);
+  --type-meta-font-size: var(--text-meta);
+  --type-meta-font-weight: var(--weight-regular);
+  --type-meta-line-height: var(--leading-ui);
+  --type-meta-letter-spacing: var(--tracking-normal);
+  --type-code-font-family: var(--font-mono);
+  --type-code-font-size: var(--text-code);
+  --type-code-font-weight: var(--weight-regular);
+  --type-code-line-height: var(--leading-code);
+  --type-code-letter-spacing: var(--tracking-normal);
+
+  /* space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-22: 88px;
+
+  /* layout */
+  --content-max: 768px;
+  --prose-max: 560px;
+  --wide-max: 1120px;
+  --page-gutter: 24px;
+  --section-gap: 64px;
+
+  /* radius */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* elevation */
+  --elev-raised: 0 8px 22px var(--shadow-soft);
+  --elev-float: 0 10px 30px var(--shadow-soft);
+  --elev-hover: 0 18px 44px var(--shadow);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur-fast: 0.15s;
+  --dur-base: 0.25s;
+  --dur-slow: 0.6s;
+  --dur-reveal: 0.8s;
+
+  /* effects */
+  --grid-size: 56px;
+  --nav-blur: 12px;
+}
+
+:root, [data-omi-scope], [data-theme="light"] {
+  --bg: #f5f9f6;
+  --card: #ffffff;
+  --chip: rgba(255, 255, 255, 0.72);
+  --ink: #1d2b23;
+  --body-c: #34463b;
+  --sub: #4c6355;
+  --muted: #576e5f;
+  --faint: #5e7363;
+  --ghost: #5e7363;
+  --dim: #b5c6bb;
+  --line: rgba(29, 43, 35, 0.16);
+  --line-soft: rgba(29, 43, 35, 0.09);
+  --accent: #446a51;
+  --accent-wash: rgba(68, 106, 81, 0.055);
+  --stripe-a: #e0eae3;
+  --stripe-b: #ebf2ed;
+  --glow: rgba(143, 183, 156, 0.12);
+  --glow-a: rgba(143, 183, 156, 0.12);
+  --glow-b: rgba(143, 183, 156, 0.05);
+  --grid: rgba(29, 43, 35, 0.045);
+  --shadow: rgba(29, 55, 38, 0.10);
+  --shadow-soft: rgba(29, 55, 38, 0.065);
+  --nav-bg: rgba(245, 249, 246, 0.88);
+  --status-note: #446a51;
+  --status-tip: #446a51;
+  --status-warn: #8a6a3c;
+  --status-danger: #8f4f4a;
+  --code-bg: #edf3ef;
+  --code-header: #e4ece7;
+  --code-text: #34463b;
+  --code-comment: #5b7062;
+  --code-keyword: #7c4dbd;
+  --code-function: #2c62b8;
+  --code-type: #84600f;
+  --code-string: #446a51;
+  --code-meta: #566d5e;
+  --code-dim: #5e7363;
+  --code-dot-red: #e0645c;
+  --code-dot-yellow: #e5b95c;
+  --code-dot-green: #5cb96b;
+  --grain-op: 0.05;
+}
+
+[data-theme="dark"] {
+  --bg: #101714;
+  --card: #1b2420;
+  --chip: rgba(27, 36, 32, 0.7);
+  --ink: #e6eee9;
+  --body-c: #c4d1c8;
+  --sub: #a7b5ac;
+  --muted: #94a399;
+  --faint: #87988d;
+  --ghost: #87988d;
+  --dim: #45564b;
+  --line: rgba(230, 238, 233, 0.16);
+  --line-soft: rgba(230, 238, 233, 0.09);
+  --accent: #8fb79c;
+  --accent-wash: rgba(143, 183, 156, 0.06);
+  --stripe-a: #222e27;
+  --stripe-b: #1c2721;
+  --glow: rgba(143, 183, 156, 0.09);
+  --glow-a: rgba(143, 183, 156, 0.20);
+  --glow-b: rgba(143, 183, 156, 0.06);
+  --grid: rgba(230, 238, 233, 0.045);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --shadow-soft: rgba(0, 0, 0, 0.3);
+  --nav-bg: rgba(16, 23, 20, 0.88);
+  --status-note: #8fb79c;
+  --status-tip: #8fb79c;
+  --status-warn: #c9a878;
+  --status-danger: #c98d86;
+  --grain-op: 0.07;
+
+  /* code block (dark) */
+  --code-bg: #141e18;
+  --code-header: #1c2922;
+  --code-text: #e3ece5;
+  --code-comment: #87988d;
+  --code-keyword: #c792ea;
+  --code-function: #82aaff;
+  --code-type: #ffcb6b;
+  --code-string: #8fb79c;
+  --code-meta: #94a399;
+  --code-dim: #62736a;
+  --code-dot-red: #e0645c;
+  --code-dot-yellow: #e5b95c;
+  --code-dot-green: #5cb96b;
+}

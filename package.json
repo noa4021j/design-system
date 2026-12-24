@@ -1,27 +1,206 @@
 {
   "name": "@noa4021j/design-system",
-  "version": "0.1.0",
-  "description": "noa4021j design system — framework-agnostic design tokens and CSS.",
+  "version": "0.3.0",
+  "description": "omi design system \u2014 shared Web Components, design tokens, typography and CSS.",
   "type": "module",
   "packageManager": "pnpm@10.30.3",
   "engines": {
     "node": ">=22.12.0"
   },
   "files": [
-    "tokens.json",
     "dist",
-    "src"
+    "src/tokens.css"
   ],
   "exports": {
-    "./tokens.json": "./tokens.json",
-    "./tokens.css": "./dist/tokens.css",
-    "./content.css": "./src/content.css",
-    "./components.css": "./src/components.css",
-    "./decor.css": "./src/decor.css"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./src/tokens.css",
+    "./browser": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/omi.js"
+    },
+    "./elements": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./elements/badge": {
+      "types": "./dist/components/Badge/index.d.ts",
+      "default": "./dist/components/Badge/index.js"
+    },
+    "./elements/callout": {
+      "types": "./dist/components/Callout/index.d.ts",
+      "default": "./dist/components/Callout/index.js"
+    },
+    "./elements/card": {
+      "types": "./dist/components/Card/index.d.ts",
+      "default": "./dist/components/Card/index.js"
+    },
+    "./elements/chip": {
+      "types": "./dist/components/Chip/index.d.ts",
+      "default": "./dist/components/Chip/index.js"
+    },
+    "./elements/code-block": {
+      "types": "./dist/components/CodeBlock/index.d.ts",
+      "default": "./dist/components/CodeBlock/index.js"
+    },
+    "./elements/avatar": {
+      "types": "./dist/components/Avatar/index.d.ts",
+      "default": "./dist/components/Avatar/index.js"
+    },
+    "./elements/background": {
+      "types": "./dist/components/Background/index.d.ts",
+      "default": "./dist/components/Background/index.js"
+    },
+    "./elements/clock": {
+      "types": "./dist/components/Clock/index.d.ts",
+      "default": "./dist/components/Clock/index.js"
+    },
+    "./elements/contact-panel": {
+      "types": "./dist/components/ContactPanel/index.d.ts",
+      "default": "./dist/components/ContactPanel/index.js"
+    },
+    "./elements/content-row": {
+      "types": "./dist/components/ContentRow/index.d.ts",
+      "default": "./dist/components/ContentRow/index.js"
+    },
+    "./elements/detail-row": {
+      "types": "./dist/components/DetailRow/index.d.ts",
+      "default": "./dist/components/DetailRow/index.js"
+    },
+    "./elements/footer": {
+      "types": "./dist/components/Footer/index.d.ts",
+      "default": "./dist/components/Footer/index.js"
+    },
+    "./elements/header": {
+      "types": "./dist/components/Header/index.d.ts",
+      "default": "./dist/components/Header/index.js"
+    },
+    "./elements/icon": {
+      "types": "./dist/components/Icon/index.d.ts",
+      "default": "./dist/components/Icon/index.js"
+    },
+    "./elements/icon-button": {
+      "types": "./dist/components/IconButton/index.d.ts",
+      "default": "./dist/components/IconButton/index.js"
+    },
+    "./elements/media-card": {
+      "types": "./dist/components/MediaCard/index.d.ts",
+      "default": "./dist/components/MediaCard/index.js"
+    },
+    "./elements/media-cover": {
+      "types": "./dist/components/MediaCover/index.d.ts",
+      "default": "./dist/components/MediaCover/index.js"
+    },
+    "./elements/navigation": {
+      "types": "./dist/components/Navigation/index.d.ts",
+      "default": "./dist/components/Navigation/index.js"
+    },
+    "./elements/page-heading": {
+      "types": "./dist/components/PageHeading/index.d.ts",
+      "default": "./dist/components/PageHeading/index.js"
+    },
+    "./elements/pagination": {
+      "types": "./dist/components/Pagination/index.d.ts",
+      "default": "./dist/components/Pagination/index.js"
+    },
+    "./elements/profile-header": {
+      "types": "./dist/components/ProfileHeader/index.d.ts",
+      "default": "./dist/components/ProfileHeader/index.js"
+    },
+    "./elements/reveal": {
+      "types": "./dist/components/Reveal/index.d.ts",
+      "default": "./dist/components/Reveal/index.js"
+    },
+    "./elements/section-heading": {
+      "types": "./dist/components/SectionHeading/index.d.ts",
+      "default": "./dist/components/SectionHeading/index.js"
+    },
+    "./elements/table-of-contents": {
+      "types": "./dist/components/TableOfContents/index.d.ts",
+      "default": "./dist/components/TableOfContents/index.js"
+    },
+    "./elements/tag-list": {
+      "types": "./dist/components/TagList/index.d.ts",
+      "default": "./dist/components/TagList/index.js"
+    },
+    "./elements/theme-toggle": {
+      "types": "./dist/components/ThemeToggle/index.d.ts",
+      "default": "./dist/components/ThemeToggle/index.js"
+    },
+    "./elements/timeline": {
+      "types": "./dist/components/Timeline/index.d.ts",
+      "default": "./dist/components/Timeline/index.js"
+    },
+    "./elements/timeline-item": {
+      "types": "./dist/components/TimelineItem/index.d.ts",
+      "default": "./dist/components/TimelineItem/index.js"
+    },
+    "./elements/site-title": {
+      "types": "./dist/components/SiteTitle/index.d.ts",
+      "default": "./dist/components/SiteTitle/index.js"
+    },
+    "./elements/button": {
+      "types": "./dist/components/Button/index.d.ts",
+      "default": "./dist/components/Button/index.js"
+    },
+    "./elements/card-grid": {
+      "types": "./dist/components/CardGrid/index.d.ts",
+      "default": "./dist/components/CardGrid/index.js"
+    },
+    "./elements/steps": {
+      "types": "./dist/components/Steps/index.d.ts",
+      "default": "./dist/components/Steps/index.js"
+    },
+    "./elements/tabs": {
+      "types": "./dist/components/Tabs/index.d.ts",
+      "default": "./dist/components/Tabs/index.js"
+    }
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "dependencies": {
+    "lit": "^3.3.3"
   },
   "scripts": {
-    "build": "node scripts/build-tokens.mjs && node scripts/build-preview.mjs",
-    "verify": "node scripts/build-tokens.mjs --check",
-    "preview": "node scripts/build-preview.mjs"
+    "build": "vite build && vite build --mode browser && tsc --emitDeclarationOnly",
+    "test": "vitest run",
+    "test:storybook": "vitest run --project=storybook-light --project=storybook-dark",
+    "test:storybook:update": "pnpm test:storybook --update",
+    "storybook": "storybook dev -p 6006 --no-open --disable-telemetry",
+    "build-storybook": "storybook build --disable-telemetry",
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm build",
+    "knip": "knip"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/noto-sans-jp": "^5.0.0",
+    "@storybook/addon-a11y": "10.6.8",
+    "@storybook/addon-docs": "10.6.8",
+    "@storybook/addon-vitest": "10.6.8",
+    "@storybook/web-components-vite": "10.6.8",
+    "@types/node": "^22.19.13",
+    "@types/react": "^19.2.14",
+    "@vitest/browser-playwright": "^4.1.10",
+    "knip": "^6.57.0",
+    "playwright": "^1.57.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "storybook": "10.6.8",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4",
+    "vitest": "^4.1.10"
+  },
+  "knip": {
+    "entry": [
+      "src/components/*/index.ts"
+    ],
+    "ignoreDependencies": [
+      "react-dom"
+    ]
   }
 }
