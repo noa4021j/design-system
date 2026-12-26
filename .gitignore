@@ -1,2 +1,7 @@
 node_modules/
 .DS_Store
+.pnpm-store/
+storybook-static/
+*.tgz
+dist/
+.vitest-attachments/
