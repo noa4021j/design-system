@@ -31,7 +31,7 @@ HTML・React・Svelte などでの利用方法は [Getting Started](src/docs/get
 
 ## Development
 
-Node.js 22.12 以上、pnpm 10.30.3 を使用します。
+Node.js 26.15.1（`.node-version`）、pnpm 10.34.10 を使用します。
 
 ```sh
 pnpm install --frozen-lockfile

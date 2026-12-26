@@ -3,9 +3,9 @@
   "version": "0.3.0",
   "description": "noa4021j Design System \u2014 shared Web Components, design tokens, typography and CSS.",
   "type": "module",
-  "packageManager": "pnpm@10.30.3",
+  "packageManager": "pnpm@10.34.10",
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^22.24.0 || ^24.24.0 || ^26.15.1"
   },
   "files": [
     "dist",
@@ -162,7 +162,7 @@
     "**/*.css"
   ],
   "dependencies": {
-    "lit": "^3.3.3"
+    "lit": "3.3.3"
   },
   "scripts": {
     "build": "vite build && vite build --mode browser && tsc --emitDeclarationOnly",
@@ -176,24 +176,24 @@
     "knip": "knip"
   },
   "devDependencies": {
-    "@fontsource/inter": "^5.0.0",
-    "@fontsource/jetbrains-mono": "^5.0.0",
-    "@fontsource/noto-sans-jp": "^5.0.0",
-    "@storybook/addon-a11y": "10.6.8",
-    "@storybook/addon-docs": "10.6.8",
-    "@storybook/addon-vitest": "10.6.8",
-    "@storybook/web-components-vite": "10.6.8",
-    "@types/node": "^22.19.13",
-    "@types/react": "^19.2.14",
-    "@vitest/browser-playwright": "^4.1.10",
-    "knip": "^6.57.0",
-    "playwright": "^1.57.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "storybook": "10.6.8",
-    "typescript": "~5.9.3",
-    "vite": "^7.2.4",
-    "vitest": "^4.1.10"
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/noto-sans-jp": "5.3.2",
+    "@storybook/addon-a11y": "10.6.11",
+    "@storybook/addon-docs": "10.6.11",
+    "@storybook/addon-vitest": "10.6.11",
+    "@storybook/web-components-vite": "10.6.11",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@vitest/browser-playwright": "4.1.12",
+    "knip": "6.58.0",
+    "playwright": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "10.6.11",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
   },
   "knip": {
     "entry": [
