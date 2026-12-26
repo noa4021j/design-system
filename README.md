@@ -31,7 +31,7 @@ HTML・React・Svelte などでの利用方法は [Getting Started](src/docs/get
 
 ## Development
 
-Node.js 26.15.1（`.node-version`）、pnpm 10.34.10 を使用します。
+Node.js と pnpm のバージョンは `package.json` に固定しています。
 
 ```sh
 pnpm install --frozen-lockfile

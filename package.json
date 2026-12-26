@@ -3,9 +3,13 @@
   "version": "0.3.0",
   "description": "noa4021j Design System \u2014 shared Web Components, design tokens, typography and CSS.",
   "type": "module",
-  "packageManager": "pnpm@10.34.10",
-  "engines": {
-    "node": "^22.24.0 || ^24.24.0 || ^26.15.1"
+  "packageManager": "pnpm@12.31.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.1",
+      "onFail": "download"
+    }
   },
   "files": [
     "dist",
