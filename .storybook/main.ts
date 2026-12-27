@@ -5,6 +5,10 @@ const config: StorybookConfig = {
   stories: ['../src/docs/**/*.mdx', '../src/components/**/*.stories.ts'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
   core: { disableTelemetry: true },
+  viteFinal: config => ({
+    ...config,
+    build: { ...config.build, license: { fileName: 'THIRD-PARTY-LICENSES.md' } },
+  }),
 };
 
 export default config;

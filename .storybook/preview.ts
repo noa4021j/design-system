@@ -55,7 +55,7 @@ const preview: Preview = {
   parameters: {
     layout: 'padded',
     controls: { expanded: true },
-    options: { storySort: { order: ['Documents', ['Overview', 'Getting started'], 'Foundations', 'Components'] } },
+    options: { storySort: { order: ['Documents', ['Overview', 'Principles', 'Guidance', 'Tokens'], 'Foundations', ['Color', 'Typography', 'Spacing'], 'Components', 'Patterns'] } },
     docs: { source: { type: 'dynamic', language: 'html', excludeDecorators: true } },
     a11y: { test: 'todo' },
   },

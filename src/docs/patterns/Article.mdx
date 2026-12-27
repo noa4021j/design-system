@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Patterns/Article" />
+
+# Article
+
+調査、技術記事、解説など、読者が順序立てて内容を理解するためのパターンです。タイトルと概要を先に示し、本文は意味のある見出しで分割します。
+
+<div style={{ background: 'var(--bg)', color: 'var(--body-c)', padding: 'var(--space-6)', fontFamily: 'var(--font-sans)' }}>
+  <article className="pattern-preview" style={{ maxWidth: 'var(--prose-max)', margin: '0 auto', display: 'grid', gap: 'var(--space-6)', lineHeight: 'var(--leading-prose)' }}>
+    <style>{`
+      .pattern-preview h2, .pattern-preview h3 { color: var(--ink); border: 0; margin: 0; padding: 0; }
+      .pattern-preview p, .pattern-preview li { color: var(--body-c); font: inherit; }
+      .pattern-preview p { margin: 0; }
+      .pattern-preview section { display: grid; gap: var(--space-3); }
+      .pattern-preview ol { margin: 0; padding-inline-start: var(--space-6); }
+    `}</style>
+    <omi-page-heading variant="article">
+      <span slot="eyebrow">Engineering</span>
+      <time slot="meta" dateTime="2026-12-26">2026.12.26</time>
+      <h2 slot="heading">設定値と設計原則を分ける</h2>
+    </omi-page-heading>
+    <p>値の変更と設計判断の変更を区別すると、表現に一貫性を保ちながらテーマやコンポーネントを拡張できます。</p>
+    <section>
+      <omi-section-heading variant="simple"><h3>基礎となる値</h3></omi-section-heading>
+      <p>色、余白、書体などの値はデザイントークンとして定義し、各コンポーネントから参照します。</p>
+      <omi-code-block filename="tokens.css" language="css">{':root {\n  --space-4: 16px;\n}'}</omi-code-block>
+    </section>
+    <section>
+      <omi-section-heading variant="simple"><h3>用途を共有する</h3></omi-section-heading>
+      <p>値だけでなく、何のためにその値を選ぶのかを設計原則や指針で共有します。</p>
+      <omi-callout kind="tip">本文では要点を説明し、コードや補足事項は必要な箇所に配置します。</omi-callout>
+    </section>
+  </article>
+</div>
+
+## 構成
+
+- Page heading — タイトルと記事情報
+- Section heading — 本文の構造
+- Code block — 実装例
+- Callout — 必要に応じた補足
+- ネイティブ HTML — 記事本文、段落、リンク、見出し階層
+
+長文は `--prose-max` を目安に読みやすい幅に整えます。
