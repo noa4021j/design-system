@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Patterns/Report" />
+
+# Report
+
+調査結果、意思決定資料、作業結果などを伝えるパターンです。結論を先に示し、その根拠と判断の制約を分けて説明します。
+
+<div style={{ background: 'var(--bg)', color: 'var(--body-c)', padding: 'var(--space-6)', fontFamily: 'var(--font-sans)' }}>
+  <article className="pattern-preview" style={{ maxWidth: 'var(--content-max)', margin: '0 auto', display: 'grid', gap: 'var(--space-6)', lineHeight: 'var(--leading-ui)' }}>
+    <style>{`
+      .pattern-preview h2, .pattern-preview h3 { color: var(--ink); border: 0; margin: 0; padding: 0; }
+      .pattern-preview p, .pattern-preview li { color: var(--body-c); font: inherit; }
+      .pattern-preview p { margin: 0; }
+      .pattern-preview section { display: grid; gap: var(--space-3); }
+      .pattern-preview ol { margin: 0; padding-inline-start: var(--space-6); }
+    `}</style>
+    <omi-page-heading>
+      <span slot="eyebrow">Review</span>
+      <h2 slot="heading">設計レビュー</h2>
+      <p>評価対象：情報の構造と表現ルール</p>
+    </omi-page-heading>
+    <omi-callout kind="note" label="結論">情報構造を維持しながら、表現を共通化する方針を採用します。</omi-callout>
+    <section>
+      <omi-section-heading variant="simple"><h3>確認事項</h3></omi-section-heading>
+      <omi-card-grid>
+        <omi-card heading="構造" heading-level="4"><omi-badge>確認済み</omi-badge><p>見出し階層と情報の優先順位を整理する。</p></omi-card>
+        <omi-card heading="表現" heading-level="4"><omi-badge>確認済み</omi-badge><p>共有するデザイントークンを使用する。</p></omi-card>
+        <omi-card heading="検証" heading-level="4"><omi-badge>未確認</omi-badge><p>実際の成果物でアクセシビリティを確認する。</p></omi-card>
+      </omi-card-grid>
+    </section>
+    <section>
+      <omi-section-heading variant="simple"><h3>次のアクション</h3></omi-section-heading>
+      <ol>
+        <li>既存のコンポーネントを組み合わせて実装する。</li>
+        <li>Light / Dark と狭い画面で内容を確認する。</li>
+      </ol>
+    </section>
+  </article>
+</div>
+
+## 構成
+
+- Page heading — 報告対象
+- Callout — 結論や留意事項
+- Section heading — 根拠、結果、次のアクション
+- Card / Card grid / Badge — 独立した確認事項や状態
+
+記載する数値には期間・単位・出典を、判断には前提と不確実性を添えます。状態は色だけではなく文字でも伝えます。

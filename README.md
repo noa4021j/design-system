@@ -1,10 +1,12 @@
-# @noa4021j/design-system
+# Catalyst
 
-noa4021j のデザインシステムです。統一されたデザインと UI の実現に向け、CSS のデザイントークンと Lit 製の Web Components を提供します。
+Catalyst は、アイデアや情報を高品質な成果物へと変換するための noa4021j のデザインシステムです。人間と AI による知的作業の共通基盤として、設計原則、CSS デザイントークン、Lit 製の Web Components を提供します。
+
+[Storybook](https://noa4021j.github.io/design-system/)
 
 ## Installation
 
-利用したいブランチ・タグ・コミットを指定してインストールします（以下は `main` の例）。
+自身のプロジェクトでは、ブランチ・タグ・コミットを指定してインストールします（以下は `main` の例）。
 
 ```sh
 pnpm add 'git+https://github.com/noa4021j/design-system.git#main'
@@ -27,7 +29,9 @@ defineElements();
 
 `defineElements()` はブラウザ側で実行します。テーマは `data-theme="light"` / `data-theme="dark"` で切り替えます。
 
-HTML・React・Svelte などでの利用方法は [Getting Started](src/docs/getting-started.mdx) を参照してください。
+HTML、React、Svelte などでは同じカスタム要素を使用します。React・Svelte で型チェックが必要な場合は、利用する要素の型を各フレームワークの型宣言に追加します。
+
+ビルド済みの `dist/omi.js` を直接ブラウザで使う場合は、同梱される `dist/THIRD-PARTY-LICENSES.md` も保持してください。
 
 ## Development
 
@@ -54,3 +58,9 @@ pnpm test
 ```
 
 Storybook の Story で操作テストと Light / Dark の VRT を実行します。意図した変更がある場合は `pnpm test:storybook:update` で基準画像を更新し、各コンポーネントの `__screenshots__/` にある画像の差分を確認してください。
+
+## License
+
+Copyright (c) 2026 noa4021j. All rights reserved.
+
+See [LICENSE](LICENSE). Third-party materials remain subject to their respective licenses.

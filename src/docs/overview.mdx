@@ -2,16 +2,29 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Documents/Overview" />
 
-# noa4021j Design System
+# Catalyst
 
-noa4021j のデザインシステムです。統一されたデザインと UI の実現に向け、CSS のデザイントークンと Lit 製の Web Components を提供します。
+Catalyst は、アイデアや情報を高品質な成果物へと変換するための noa4021j のデザインシステムです。
 
-- **Design Tokens**: 色、書体、余白など、コンポーネントが共有する値を `tokens.css` に定義します。
-- **Components**: トークンを利用したWeb Componentsを、カスタムHTML要素として配布します。
-- **Docs**: デザイン仕様とコンポーネントの利用例をStorybookで提供します。
+名称は、化学反応を促進する触媒に由来します。人間や AI が知識・情報・アイデアを整理し、目的に適した成果物へと変換するための共通基盤を提供します。
 
-- [カラー](?path=/docs/foundations-color--docs)で色の役割と値を確認できます。
-- [タイポグラフィ](?path=/docs/foundations-typography--docs)で文字の役割、ウェイト、書体を確認できます。
-- [スペーシング](?path=/docs/foundations-spacing--docs)で余白とコンテンツ幅を確認できます。
+特定の Web サービスに限定せず、記事、ドキュメント、レポート、ダッシュボードなどの設計と実装に適用します。
 
-書体はInter + Noto Sans JP、テーマカラーはSage greenです。
+## 構成
+
+- [Principles](?path=/docs/documents-principles--docs) — 設計原則と品質基準。
+- [Guidance](?path=/docs/documents-guidance--docs) — 原則を具体的な設計判断に適用するための指針。
+- [Tokens](?path=/docs/documents-tokens--docs) — CSS デザイントークンの一覧。
+- **Foundations** — [Color](?path=/docs/foundations-color--docs)、[Typography](?path=/docs/foundations-typography--docs)、[Spacing](?path=/docs/foundations-spacing--docs) などの基礎仕様。
+- **Components** — トークンを利用した再利用可能な Web Components。
+- **Patterns** — 複数のコンポーネントとネイティブ HTML を組み合わせた成果物の設計例。
+
+## 実装
+
+`tokens.css` をデザイントークンの定義元とし、Lit 製の Web Components を提供します。書体は Inter、Noto Sans JP、JetBrains Mono を使用し、テーマカラーは Sage green です。
+
+## Copyright
+
+Copyright (c) 2026 noa4021j. All rights reserved.
+
+第三者の素材にはそれぞれのライセンスが適用されます。利用条件は [リポジトリの LICENSE](https://github.com/noa4021j/design-system/blob/main/LICENSE) を参照してください。
