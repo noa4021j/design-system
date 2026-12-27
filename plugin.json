@@ -8,6 +8,7 @@
   },
   "homepage": "https://noa4021j.github.io/design-system/",
   "repository": "https://github.com/noa4021j/design-system",
+  "license": "MIT",
   "extensions": {
     "com.openai": {
       "interface": {

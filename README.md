@@ -40,6 +40,6 @@ Catalyst は、人間と AI が共通の設計仕様を利用できるよう、�
 
 ## License
 
-Copyright (c) 2026 noa4021j. All rights reserved.
+Licensed under the [MIT License](LICENSE).
 
-See [LICENSE](LICENSE). Third-party materials remain subject to their respective licenses.
+Copyright (c) 2026 noa4021j. Third-party materials remain subject to their respective licenses.
