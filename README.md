@@ -1,63 +1,42 @@
 # Catalyst
 
-Catalyst は、アイデアや情報を高品質な成果物へと変換するための noa4021j のデザインシステムです。人間と AI による知的作業の共通基盤として、設計原則、CSS デザイントークン、Lit 製の Web Components を提供します。
+Catalyst は、AI と人間の協働を支えるためのデザインシステムです。
 
-[Storybook](https://noa4021j.github.io/design-system/)
+視覚表現とインタラクションを通じて人間の認知を補助し、情報の理解・検証・判断を促進するための設計原則と構成要素を提供します。
 
-## Installation
+## Design Philosophy
 
-自身のプロジェクトでは、ブランチ・タグ・コミットを指定してインストールします（以下は `main` の例）。
+AI の発展によって、情報の検索・収集・分析・生成にかかる制約は小さくなりつつあります。一方で、膨大な情報や生成された成果物を理解し、その妥当性を検証し、判断する人間の認知能力が、新たなボトルネックになっています。
 
-```sh
-pnpm add 'git+https://github.com/noa4021j/design-system.git#main'
-```
+AI が生成する内容には、冗長な情報、根拠のない主張、事実誤認、論理的な不整合が含まれることがあります。成果物の表面的な完成度は、内容の正確性や信頼性を保証するものではありません。
 
-ローカルリポジトリを利用する場合は、design-system で `pnpm build` を実行してから利用側で `pnpm add link:../design-system` を実行します。
+Catalyst という名称は、化学反応を促進する「触媒」に由来します。
 
-## Usage
+デザインによって人間の認知を補助し、AI が扱う情報と人間の理解・判断をつなぐ触媒として機能することを目指します。
 
-```ts
-import '@noa4021j/design-system/tokens.css';
-import { defineElements } from '@noa4021j/design-system';
+そのため、以下の価値を重視します。
 
-defineElements();
-```
+- **Comprehensibility（理解可能性）** — 情報を適切に構造化し、文脈・関係性・重要度を明確にすることで、理解に必要な認知負荷を軽減する。
+- **Verifiability（検証可能性）** — 事実・解釈・推論を区別し、根拠や不確実性を確認できるようにすることで、情報の妥当性を評価しやすくする。
+- **Agency（主体性）** — 人間が情報を探索し、疑問を持ち、比較・修正・選択できるようにすることで、判断と意思決定の主体性を維持する。
 
-```html
-<omi-callout kind="tip">補足情報</omi-callout>
-```
+デザインによって情報の正しさを保証するのではなく、人間がその正しさを確認し、より適切な判断を行える条件を整えることを目的とします。
 
-`defineElements()` はブラウザ側で実行します。テーマは `data-theme="light"` / `data-theme="dark"` で切り替えます。
+## Design System
 
-HTML、React、Svelte などでは同じカスタム要素を使用します。React・Svelte で型チェックが必要な場合は、利用する要素の型を各フレームワークの型宣言に追加します。
+- **Principles** — 設計判断の根拠となる原則。
+- **Guidance** — 原則を具体的な設計判断に適用するための指針。
+- **Foundations** — 色、書体、余白などの基礎仕様。
+- **Tokens** — 基礎仕様を実装から参照するためのデザイントークン。
+- **Components** — 再利用可能な UI の構成要素。
+- **Patterns** — 成果物の目的に応じた構成要素の組み合わせ。
 
-ビルド済みの `dist/omi.js` を直接ブラウザで使う場合は、同梱される `dist/THIRD-PARTY-LICENSES.md` も保持してください。
+## Interfaces
 
-## Development
+Catalyst は、人間と AI が共通の設計仕様を利用できるよう、異なるインターフェースを提供します。
 
-Node.js と pnpm のバージョンは `package.json` に固定しています。
-
-```sh
-pnpm install --frozen-lockfile
-pnpm storybook
-```
-
-デザイン仕様とコンポーネントの利用例は [Storybook](http://localhost:6006) で確認できます。
-
-配布物のビルドは `pnpm build` を実行します。
-
-## Testing
-
-初回のみ Playwright の Chromium をインストールします。
-
-```sh
-pnpm exec playwright install chromium
-pnpm typecheck
-pnpm knip
-pnpm test
-```
-
-Storybook の Story で操作テストと Light / Dark の VRT を実行します。意図した変更がある場合は `pnpm test:storybook:update` で基準画像を更新し、各コンポーネントの `__screenshots__/` にある画像の差分を確認してください。
+- [Storybook](https://noa4021j.github.io/design-system/) — 人間が設計仕様やコンポーネントを閲覧・検証するためのカタログ。
+- [Plugin](plugin.json) — AI エージェントが、人間による理解・検証・判断を支える成果物を制作するためのインターフェース。
 
 ## License
 

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "catalyst",
+  "version": "0.3.0",
+  "description": "視覚表現とインタラクションを通じて人間の認知を補助し、AI と人間の協働における情報の理解・検証・判断を支えるデザインシステムです。",
+  "author": {
+    "name": "noa4021j"
+  },
+  "homepage": "https://noa4021j.github.io/design-system/",
+  "repository": "https://github.com/noa4021j/design-system",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Catalyst",
+        "shortDescription": "AI と人間の協働を支えるデザインシステム"
+      }
+    }
+  }
+}
