@@ -17,19 +17,16 @@ export function Typography() {
   return (
     <div className="foundation-typography">
       <style>{`
-        .foundation-typography { background: var(--bg); color: var(--body-c); font-family: var(--font-sans); container-type: inline-size; min-width: 0; padding: var(--space-6); line-height: var(--leading-ui); }
-        .foundation-typography h2 { margin: var(--space-6) 0 var(--space-4); color: var(--ink); font-size: var(--text-h2); font-weight: var(--weight-semibold); }
-        .foundation-typography h2:first-of-type { margin-top: 0; }
-        .foundation-typography .type-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--space-5); align-items: baseline; padding-block: var(--space-6); border-bottom: 1px solid var(--line); }
+        .foundation-typography { container-type: inline-size; min-width: 0; }
+        .foundation-typography .type-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--space-5); align-items: baseline; padding-block: var(--space-6); border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
         .foundation-typography .type-row:last-child { border-bottom: 0; }
-        .foundation-typography .type-caption { display: grid; gap: var(--space-1); color: var(--muted); font: var(--weight-regular) var(--text-micro)/var(--leading-ui) var(--font-mono); }
+        .foundation-typography .type-caption { display: grid; gap: var(--space-1); font: var(--weight-regular) var(--text-micro)/var(--leading-ui) var(--font-mono); }
         .foundation-typography .type-caption code { font: inherit; }
         .foundation-typography .type-row > div:last-child { overflow-wrap: anywhere; }
         @container (max-width: 600px) {
           .foundation-typography .type-row { grid-template-columns: 1fr; gap: var(--space-3); }
           .foundation-typography .type-caption { display: flex; justify-content: space-between; }
         }
-        @media (max-width: 480px) { .foundation-typography { padding: var(--space-5); } }
       `}</style>
       <h2>書体</h2>
       {['--font-sans', '--font-mono'].map(name => (

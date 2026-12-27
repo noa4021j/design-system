@@ -1,0 +1,12 @@
+/* Theme the component canvas, not Storybook's documentation surface. */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"]:not(:has(#storybook-docs:not([hidden]))) {
+  color-scheme: dark;
+}
+
+body:not(:has(#storybook-docs:not([hidden]))) {
+  background-color: var(--bg);
+}

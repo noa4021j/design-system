@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import source from '../../tokens.css?raw';
 
 const groups = [
@@ -16,8 +16,7 @@ const categories = ['Color', ...groups.map(group => group.name), 'Other'];
 type Token = {
   name: string;
   group: string;
-  light: string;
-  dark: string;
+  value: string;
 };
 
 function tokenNames(): string[] {
@@ -34,41 +33,41 @@ function tokenNames(): string[] {
 }
 
 export function Tokens() {
-  const light = useRef<HTMLDivElement>(null);
-  const dark = useRef<HTMLDivElement>(null);
   const [tokens, setTokens] = useState<Token[]>([]);
 
   useLayoutEffect(() => {
-    if (!light.current || !dark.current) return;
-    const lightStyle = getComputedStyle(light.current);
-    const darkStyle = getComputedStyle(dark.current);
+    const root = document.documentElement;
+    const names = tokenNames();
+    const update = () => {
+      const style = getComputedStyle(root);
+      setTokens(names.map(name => {
+        const value = style.getPropertyValue(name).trim();
+        const group = groups.find(group => group.matches.test(name))?.name
+          ?? (CSS.supports('color', value) ? 'Color' : 'Other');
 
-    setTokens(tokenNames().map(name => {
-      const lightValue = lightStyle.getPropertyValue(name).trim();
-      const darkValue = darkStyle.getPropertyValue(name).trim();
-      const group = groups.find(group => group.matches.test(name))?.name
-        ?? (CSS.supports('color', lightValue) ? 'Color' : 'Other');
+        return { name, group, value };
+      }));
+    };
 
-      return { name, group, light: lightValue, dark: darkValue };
-    }));
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => observer.disconnect();
   }, []);
 
   return (
     <div className="token-catalog">
-      <div ref={light} data-theme="light" data-omi-scope="" hidden />
-      <div ref={dark} data-theme="dark" data-omi-scope="" hidden />
       <style>{`
-        .token-catalog { background: var(--bg); color: var(--body-c); font-family: var(--font-sans); min-width: 0; padding: var(--space-4); }
-        .token-catalog h2 { margin: 0 0 var(--space-3); color: var(--ink); font-size: var(--text-h3); border: 0; padding: 0; }
+        .token-catalog { min-width: 0; }
         .token-catalog section + section { margin-top: var(--space-6); }
         .token-catalog .token-table { overflow-x: auto; }
-        .token-catalog table { display: table; border-collapse: collapse; width: 100%; min-width: 32rem; table-layout: fixed; font-size: var(--text-meta); }
-        .token-catalog table thead th, .token-catalog table tbody th, .token-catalog table tbody td { padding: var(--space-2); border: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; color: var(--body-c); background: transparent; }
+        .token-catalog table { display: table; border-collapse: collapse; width: 100%; min-width: 24rem; table-layout: fixed; font-size: var(--text-meta); }
+        .token-catalog table thead th, .token-catalog table tbody th, .token-catalog table tbody td { padding: var(--space-2); border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); text-align: left; vertical-align: top; overflow-wrap: anywhere; background: transparent; }
         .token-catalog tr { background: transparent !important; }
         .token-catalog th:first-child { width: 38%; }
         .token-catalog th { font-weight: var(--weight-medium); }
-        .token-catalog code { font: var(--text-micro)/var(--leading-ui) var(--font-mono); color: var(--ink); background: transparent; border: 0; padding: 0; white-space: normal; }
-        .token-catalog .token-swatch { display: inline-block; width: 1em; height: 1em; margin-inline-end: var(--space-1); vertical-align: middle; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+        .token-catalog code { font: var(--text-micro)/var(--leading-ui) var(--font-mono); background: transparent; border: 0; padding: 0; white-space: normal; }
+        .token-catalog .token-swatch { display: inline-block; width: 1em; height: 1em; margin-inline-end: var(--space-1); vertical-align: middle; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: var(--radius-sm); }
       `}</style>
       {categories.map(category => {
         const rows = tokens.filter(token => token.group === category);
@@ -79,19 +78,17 @@ export function Tokens() {
             <h2>{category}</h2>
             <div className="token-table" role="region" aria-label={category + " tokens"} tabIndex={0}>
               <table aria-label={category}>
-                <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+                <thead><tr><th scope="col">Token</th><th scope="col">Value</th></tr></thead>
                 <tbody>
                   {rows.map(token => (
                     <tr key={token.name}>
                       <th scope="row"><code>{token.name}</code></th>
-                      {(['light', 'dark'] as const).map(theme => (
-                        <td key={theme}>
-                          {category === 'Color' && (
-                            <span className="token-swatch" style={{ background: token[theme] }} aria-hidden="true" />
-                          )}
-                          <code>{token[theme] || '—'}</code>
-                        </td>
-                      ))}
+                      <td>
+                        {category === 'Color' && (
+                          <span className="token-swatch" style={{ background: token.value }} aria-hidden="true" />
+                        )}
+                        <code>{token.value || '—'}</code>
+                      </td>
                     </tr>
                   ))}
                 </tbody>

@@ -4,6 +4,7 @@ import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events';
 import type { Preview } from '@storybook/web-components-vite';
 import { defineElements } from '../src/index.js';
 import '../src/tokens.css';
+import './preview.css';
 // Storybook-only fonts. Consumers choose their own loader.
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
@@ -18,12 +19,10 @@ import '@fontsource/jetbrains-mono/600.css';
 
 defineElements();
 
-/** Standalone MDX and the preview document share the selected theme. */
+/** Keep the selected token values in sync, including on standalone MDX pages. */
 function applyTheme(globals: Record<string, unknown>): 'light' | 'dark' {
   const theme = globals.theme === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = theme;
-  document.documentElement.style.colorScheme = theme;
-  document.body.style.backgroundColor = 'var(--bg)';
   return theme;
 }
 
@@ -61,7 +60,7 @@ const preview: Preview = {
   },
   decorators: [(Story, context) => {
     const theme = applyTheme(context.globals);
-    return html`<div data-omi-scope data-theme=${theme} style="background:var(--bg);color:var(--body-c);font-family:var(--font-sans);line-height:var(--leading-ui)">${Story()}</div>`;
+    return html`<div data-omi-scope data-theme=${theme} style="color-scheme:${theme};background:var(--bg);color:var(--body-c);font-family:var(--font-sans);line-height:var(--leading-ui)">${Story()}</div>`;
   }],
 };
 

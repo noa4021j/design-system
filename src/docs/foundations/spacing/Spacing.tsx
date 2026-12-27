@@ -15,20 +15,17 @@ export function Spacing() {
   return (
     <div className="foundation-spacing">
       <style>{`
-        .foundation-spacing { background: var(--bg); color: var(--body-c); font-family: var(--font-sans); container-type: inline-size; min-width: 0; padding: var(--space-6); line-height: var(--leading-ui); }
-        .foundation-spacing h2 { margin: var(--space-6) 0 var(--space-4); color: var(--ink); font-size: var(--text-h2); font-weight: var(--weight-semibold); }
-        .foundation-spacing h2:first-of-type { margin-top: 0; }
-        .foundation-spacing .spacing-row { display: grid; grid-template-columns: 100px 60px minmax(0, 1fr); align-items: center; gap: var(--space-4); border-bottom: 1px solid var(--line); padding-block: var(--space-3); font: var(--weight-regular) var(--text-micro)/var(--leading-ui) var(--font-mono); }
-        .foundation-spacing .spacing-bar { background: var(--accent); height: 10px; border-radius: 2px; max-width: 100%; }
+        .foundation-spacing { container-type: inline-size; min-width: 0; }
+        .foundation-spacing .spacing-row { display: grid; grid-template-columns: 100px 60px minmax(0, 1fr); align-items: center; gap: var(--space-4); border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding-block: var(--space-3); font: var(--weight-regular) var(--text-micro)/var(--leading-ui) var(--font-mono); }
+        .foundation-spacing .spacing-bar { background: currentColor; height: 10px; border-radius: 2px; max-width: 100%; }
         .foundation-spacing .table-scroll { overflow-x: auto; }
         .foundation-spacing table { border-collapse: collapse; width: 100%; font-size: var(--text-meta); text-align: left; white-space: nowrap; }
-        .foundation-spacing :where(th, td) { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); }
-        .foundation-spacing th { font-weight: var(--weight-medium); color: var(--ink); }
-        .foundation-spacing td { color: var(--sub); font-family: var(--font-mono); }
+        .foundation-spacing :where(th, td) { padding: var(--space-3) var(--space-4); border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+        .foundation-spacing th { font-weight: var(--weight-medium); }
+        .foundation-spacing td { font-family: var(--font-mono); }
         @container (max-width: 600px) {
           .foundation-spacing .spacing-row { grid-template-columns: 80px 40px minmax(0, 1fr); gap: var(--space-2); }
         }
-        @media (max-width: 480px) { .foundation-spacing { padding: var(--space-5); } }
       `}</style>
       <h2>余白</h2>
       {spacing.map(name => (
